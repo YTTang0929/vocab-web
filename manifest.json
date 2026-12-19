@@ -1,0 +1,19 @@
+{
+  "name": "決戰吧！單字 - 雲端 AI 版",
+  "short_name": "決戰吧！單字",
+  "description": "跨裝置同步的 AI 英文單字學習與測驗系統",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f4f6",
+  "theme_color": "#6366f1",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
