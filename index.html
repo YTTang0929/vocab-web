@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>決戰吧！單字 - 雲端 AI 版</title>
+    <!-- PWA 設定 -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <!-- iOS Safari 獨立視窗支援 -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="決戰吧！單字">
+    <link rel="apple-touch-icon" href="./icon.svg">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome -->
@@ -1173,6 +1182,14 @@
             renderWords, openEditModal, closeEditModal, saveEditedWord, deleteWord,
             addNewCategory, deleteCurrentCategory, speak, scrollToTop
         });
+        // 註冊 PWA Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(() => console.log('PWA Service Worker 註冊成功'))
+                    .catch(err => console.error('PWA Service Worker 註冊失敗:', err));
+            });
+        }
     </script>
 </body>
 </html>
