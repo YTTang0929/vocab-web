@@ -478,6 +478,8 @@
         async function logoutGoogle() {
             if (confirm("確定要登出嗎？（本機資料仍會保留）")) {
                 await signOut(auth);
+                geminiApiKey = '';
+                localStorage.removeItem('geminiApiKey');
                 showToast("已登出雲端帳號");
             }
         }
@@ -492,6 +494,10 @@
                     if (Array.isArray(data.words)) words = data.words;
                     if (Array.isArray(data.categories) && data.categories.length) categories = data.categories;
                     if (data.profile) profile = data.profile;
+                    if (data.geminiApiKey) {
+                        geminiApiKey = data.geminiApiKey;
+                        localStorage.setItem('geminiApiKey', geminiApiKey);
+                    }
                     saveLocalOnly();
                     updateProfileUI();
                     checkDailyReset();
@@ -534,7 +540,7 @@
             if (!currentUser) return;
             try {
                 const ref = doc(db, "users", currentUser.uid, "data", "vocabApp");
-                await setDoc(ref, { words, categories, profile, updatedAt: new Date().toISOString() });
+                await setDoc(ref, { words, categories, profile, geminiApiKey, updatedAt: new Date().toISOString() });
                 setSyncStatus("done");
             } catch (err) {
                 console.error("Firestore 寫入失敗:", err);
