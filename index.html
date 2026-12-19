@@ -432,6 +432,7 @@
             measurementId: "G-C119PLYR5C"
         };
         const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
         setPersistence(auth, browserLocalPersistence).catch(err => console.error("設定登入保留失敗:", err));
         const db = getFirestore(app);
         const provider = new GoogleAuthProvider();
