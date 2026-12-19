@@ -4,7 +4,7 @@ const ASSETS_TO_CACHE = [
   './index.html',
   './manifest.json',
   './icon-192.png',
-  './icon-192.png',
+  './icon-512.png',
 ];
 
 // 安裝時快取核心介面
