@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vocab-battle-v1';
+const CACHE_NAME = 'vocab-battle-v2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
