@@ -425,6 +425,14 @@
         <div class="bg-white rounded-xl p-6 w-full max-w-md shadow-2xl">
             <h2 class="text-xl font-bold mb-4 flex items-center gap-2"><i class="fa-solid fa-sliders"></i> 系統設定</h2>
             <div class="mb-5">
+            <label class="block text-sm font-bold text-gray-700 mb-2">外觀主題</label>
+            <select id="themeSelect" onchange="setTheme(this.value)" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+            <option value="system">跟隨系統</option>
+            <option value="light">淺色模式</option>
+            <option value="dark">深色模式</option>
+        </select>
+    </div>
+            <div class="mb-5">
                 <label class="block text-sm font-bold text-gray-700 mb-2">發音速度: <span id="speedValue" class="text-indigo-600">0.8</span>x</label>
                 <input type="range" id="voiceSpeedInput" min="0.5" max="1.5" step="0.1" value="0.8" class="w-full h-2 bg-gray-200 rounded-lg accent-indigo-600">
             </div>
@@ -1165,6 +1173,20 @@
         }
 
         // --- UTILS ---
+        function applyTheme(mode) {
+    const isDark = mode === 'dark' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.classList.toggle('dark', isDark);
+    const sel = document.getElementById('themeSelect');
+    if (sel) sel.value = mode;
+}
+function setTheme(mode) {
+    localStorage.setItem('appTheme', mode);
+    applyTheme(mode);
+}
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if ((localStorage.getItem('appTheme') || 'system') === 'system') applyTheme('system');
+});
+applyTheme(localStorage.getItem('appTheme') || 'system');
         function speak(text) {
             if (!('speechSynthesis' in window)) return;
             window.speechSynthesis.cancel();
@@ -1218,7 +1240,7 @@
             openQuizSetup, closeQuizSetup, toggleReadingOptions, startQuiz, exitGame,
             generateReadingQuiz, gradeReadingQuiz, speakReading, exitReading,
             renderWords, openEditModal, closeEditModal, saveEditedWord, deleteWord,
-            addNewCategory, deleteCurrentCategory, speak, scrollToTop
+            addNewCategory, deleteCurrentCategory, speak, scrollToTop, setTheme
         });
         // 註冊 PWA Service Worker
         if ('serviceWorker' in navigator) {
