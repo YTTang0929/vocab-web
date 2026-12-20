@@ -229,15 +229,14 @@
                         </button>
                     </div>
                     <form id="quizForm" class="relative">
-                        <div class="group relative w-full border-b-2 border-gray-300 focus-within:border-indigo-500 py-2">
-    <div id="quizDisplay" class="w-full text-center text-2xl font-bold text-indigo-600 min-h-[2rem] tracking-wide group-focus-within:after:content-['|'] group-focus-within:after:ml-0.5 group-focus-within:after:text-indigo-400 group-focus-within:after:animate-pulse">
-        <span class="text-gray-400 font-normal">Type here...</span>
+                        <div class="relative w-full border-b-2 border-gray-300 focus-within:border-indigo-500 py-2">
+    <div id="quizDisplay" class="w-full text-center font-mono text-2xl font-bold text-indigo-600 min-h-[2rem] tracking-widest pointer-events-none select-none">
+        <span class="font-sans text-gray-400 font-normal tracking-normal">Type here...</span>
     </div>
     <input type="password" id="quizInput" autocomplete="new-password"
-           class="absolute inset-0 w-full h-full opacity-0 cursor-text"
-           oninput="document.getElementById('quizDisplay').innerHTML = this.value ? this.value : '<span class=\'text-gray-400 font-normal\'>Type here...</span>'">
+           class="absolute inset-0 w-full h-full text-center font-mono text-2xl font-bold tracking-widest bg-transparent text-transparent caret-indigo-600 outline-none"
+           oninput="document.getElementById('quizDisplay').innerHTML = this.value ? this.value : '<span class=\'font-sans text-gray-400 font-normal tracking-normal\'>Type here...</span>'">
 </div>
-
 
                         <div id="feedbackArea" class="mt-4 min-h-[3rem] flex items-center justify-center"></div>
                         <button type="submit" class="mt-4 w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl shadow-lg transition transform hover:scale-[1.02]">送出答案</button>
